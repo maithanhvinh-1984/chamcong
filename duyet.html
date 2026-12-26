@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Duyệt đơn</title><meta name="robots" content="noindex"><meta name="theme-color" content="#2f5f9e"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#17211c;font:18px/1.45 system-ui,Roboto,sans-serif}
+main{max-width:460px;margin:auto;padding:20px 16px 40px}[hidden]{display:none!important}
+h1{font-size:24px;margin:0}.phu{color:#53615a;font-size:16px}
+#dongho{font-size:52px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;margin:14px 0 2px}
+.tt{margin:16px 0;padding:12px 14px;border-radius:12px;background:#fff;font-weight:600}
+.tt.lam{background:#dcf3e4;color:#0b5a2b}
+button{width:100%;border:0;border-radius:14px;font-family:inherit;font-size:22px;font-weight:700;line-height:1.2;color:#fff;padding:22px;margin:0 0 12px;cursor:pointer}
+button:disabled{background:#d5dbd8!important;color:#6b7771!important}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1c6dd0;outline-offset:2px}
+.v{background:#11803c}.r{background:#b9381c}.n{background:#2f5f9e}
+.p{background:none;color:#2f5f9e;font-size:17px;font-weight:600;padding:12px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+select,input{width:100%;font:inherit;padding:14px;border:1px solid #9aa7a0;border-radius:10px;background:#fff;color:inherit;min-height:54px}
+.the{background:#fff;border-radius:14px;padding:4px 16px 16px;margin-bottom:12px}.the button{margin:16px 0 0;padding:17px}
+a.nut{display:block;text-align:center;text-decoration:none;color:#fff;border-radius:14px;padding:17px;font-weight:700;font-size:20px}h2{font-size:20px;margin:14px 0 0}.doi2{display:flex;gap:10px}.doi2>*{flex:1;min-width:0}.doi2 button{padding:18px 8px;font-size:19px}.the .tt{background:#eef3f9;margin:14px 0 0}
+.cd{color:#7a5200}.dy{color:#0b5a2b}.tc{color:#8c220b}li span{flex:1}li b.st{min-width:0;text-align:right}
+#bao{padding:12px 14px;border-radius:10px;margin:12px 0;font-weight:600}.ok{background:#dcf3e4;color:#0b5a2b}.loi{background:#fde4de;color:#8c220b}
+#mc{position:fixed;inset:0;z-index:9;background:#101512;color:#fff;display:flex;flex-direction:column}#mc p{padding:14px 16px 0;font-weight:600;margin:0}#mk{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:12px}#mc video,#mc canvas{max-width:100%;max-height:100%;border-radius:12px}#mc video{transform:scaleX(-1)}#mn{padding:12px 16px 28px;display:flex;gap:10px}#mn button{flex:1;margin:0;padding:20px 8px;font-size:20px}#mh,#md2{background:#3a4640}#mn button{padding:18px 4px;font-size:18px}#mc video.sau{transform:none}
+ul{list-style:none;padding:0;margin:8px 0}li{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid #dde3e0}li b{min-width:56px}
+
+.the p{margin:6px 0}.the .lon{font-size:20px;font-weight:700}h2.muc{margin:22px 0 10px}</style><script>(function(){var V='1226101304';try{fetch('phienban.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(x){x=x.trim();if(x&&x!==V&&location.search.indexOf('v='+x)<0)location.replace(location.pathname+'?v='+x)})}catch(e){}})()</script></head><body><main>
+<div id="bao" role="status" aria-live="polite" hidden></div>
+<form id="vao"><h1>Duyệt đơn xin nghỉ</h1><p class="phu">Trang riêng của chủ xưởng.</p>
+<input name="username" value="Chủ xưởng" autocomplete="username" hidden>
+<label for="pin">Mã PIN chủ xưởng</label><input id="pin" type="password" inputmode="numeric" maxlength="20" autocomplete="current-password"><p></p>
+<button class="n" id="bv">Xem đơn</button></form>
+<section id="ds" hidden><h1>Duyệt đơn xin nghỉ</h1><h2 class="muc" id="t1"></h2><div id="cho"></div>
+<button class="p" id="tai" type="button">Tải lại danh sách</button><h2 class="muc" id="t2">Đã duyệt gần đây</h2><div id="xong"></div></section>
+</main><script>
+var $=function(i){return document.getElementById(i)},P='',BAN=false,API='https://script.google.com/macros/s/AKfycby84T5Zf_OvrxOSgmTYKr9QIDZGsY2Gv8FbZfeNLMISZPigXeXURq_hnxePVL05F_dyiQ/exec';
+function bao(s,ok){$('bao').hidden=!s;$('bao').textContent=s||'';$('bao').className=ok?'ok':'loi';if(s)window.scrollTo(0,0)}
+function khoa(k){BAN=k;document.querySelectorAll('button').forEach(function(b){b.disabled=k})}
+function goi(f,a,xong){if(BAN)return;khoa(true);
+fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({ham:f,doi:a})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(x){khoa(false);if(x.ok)xong(x.kq);else bao(x.loi)},function(){khoa(false);bao('Chưa kết nối được. Kiểm tra mạng rồi bấm Tải lại danh sách để xem đơn đã được ghi chưa.')})}
+function o(the,chu,lop){var e=document.createElement(the);e.textContent=chu;if(lop)e.className=lop;return e}
+function the(d,cho){var t=o('div','','the');t.appendChild(o('h2',d.ten));t.appendChild(o('p',d.chu,'lon'));
+if(d.lyDo)t.appendChild(o('p','Lý do: '+d.lyDo));t.appendChild(o('p','Gửi lúc '+d.gui,'phu'));
+if(!cho)t.appendChild(o('p',d.duyet,d.duyet==='Đồng ý'?'dy':'tc'));
+var h=o('div','','doi2');[['Đồng ý','v'],['Không đồng ý','r']].forEach(function(n){if(!cho&&n[0]===d.duyet)return;var b=o('button',cho?n[0]:'Đổi thành '+n[0].toLowerCase(),cho?n[1]:'p');b.type='button';
+b.onclick=function(){goi('duyetDon',[P,d.hang,d.ten,d.guiLuc,n[0]],function(s){ve(s);bao('Đã ghi: '+n[0]+' cho '+d.ten+'.',true)})};h.appendChild(b)});t.appendChild(h);return t}
+function ve(s){$('vao').hidden=true;$('ds').hidden=false;$('cho').textContent=$('xong').textContent='';
+$('t1').textContent=s.cho.length?'Chờ duyệt: '+s.cho.length+' đơn':'Không có đơn nào chờ duyệt';
+s.cho.forEach(function(d){$('cho').appendChild(the(d,true))});$('t2').hidden=!s.xong.length;s.xong.forEach(function(d){$('xong').appendChild(the(d,false))})}
+$('vao').onsubmit=function(e){e.preventDefault();P=$('pin').value.trim();if(!P){bao('Nhập mã PIN chủ xưởng.');return}bao('');goi('donChu',[P],function(s){$('pin').value='';ve(s)})};
+$('tai').onclick=function(){bao('');goi('donChu',[P],ve)};
+</script></body></html>
