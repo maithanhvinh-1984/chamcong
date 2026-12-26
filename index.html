@@ -70,14 +70,14 @@ var p=function(x){return +x.slice(0,2)*60+ +x.slice(3,5)},m=p(g)-p(c);if(m<=0){t
 function gui(c,anh){bao(anh?'Đang gửi ảnh, đợi chút…':'Đang ghi…',true);goi(c.don?'guiDon':'chamCong',c.don?[T,P,c.o,anh||'']:[T,P,c.v,{roGio:c.roGio,an:c.an},anh||''],function(s){ve(s);dong2();$('nl').value=$('ml').value='';bao(c.m+(c.v==='Bắt đầu làm'&&s.muon?' Hôm nay đi muộn '+s.muon+' phút'+(s.xinMuon?' (đã xin phép).':'.'):'')+(c.v==='Hết giờ'&&s.them?' Làm thêm '+s.them+' phút.':''),true)})}
 function cham(v,o,m,an){if(BAN)return;var c={v:v,o:o,m:m,don:!!o,an:an};if(v==='Xin nghỉ'?AN:v==='Xin đi muộn'?false:AL){moCam(c)}else gui(c)}
 /* Máy ảnh chạy ngay trong trang: chỉ có hình trực tiếp, không có chỗ chọn ảnh */
-var S=null,MAT='user';
+var S=null,MAT='environment';
 function tat(){if(S)S.getTracks().forEach(function(x){x.stop()});S=null;$('mv').onplaying=null;$('mv').srcObject=null}
 function dongCam(){tat();CHUP=null;$('mc').hidden=true}
-function moCam(c){bao('');$('zalo').hidden=true;CHUP=c;MAT='user';$('mc').hidden=false;moHinh()}
+function moCam(c){bao('');$('zalo').hidden=true;CHUP=c;MAT='environment';$('mc').hidden=false;moHinh()}
 function loiCam(chu,moNgoai){dongCam();bao(chu);if(moNgoai)$('zalo').hidden=false}
 function moHinh(){$('mt0').textContent='Đang mở máy ảnh…';$('mv').hidden=$('md2').hidden=false;$('mv').className=MAT==='user'?'':'sau';$('mx').hidden=$('mu').hidden=true;$('ma').textContent='Chụp';$('ma').disabled=true;
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return loiCam('Trình duyệt này không dùng được máy ảnh.',true);
-var c=CHUP;navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:MAT,width:{ideal:1280},height:{ideal:960}}}).then(function(s){if(CHUP!==c){s.getTracks().forEach(function(x){x.stop()});return}S=s;$('mv').onplaying=function(){$('mt0').textContent=T+' - '+c.v+(MAT==='user'?'. Nhìn vào máy ảnh rồi bấm Chụp. Chụp sản phẩm thì bấm Đổi camera.':'. Đưa sản phẩm vào khung rồi bấm Chụp.');$('ma').disabled=false};$('mv').srcObject=s}).catch(function(x){
+var c=CHUP;navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:MAT,width:{ideal:1280},height:{ideal:960}}}).then(function(s){if(CHUP!==c){s.getTracks().forEach(function(x){x.stop()});return}S=s;$('mv').onplaying=function(){$('mt0').textContent=T+' - '+c.v+(MAT==='user'?'. Nhìn vào máy ảnh rồi bấm Chụp.':'. Chụp tại xưởng hoặc sản phẩm tại nhà khách, rồi bấm Chụp.');$('ma').disabled=false};$('mv').srcObject=s}).catch(function(x){
 var z=/zalo/i.test(navigator.userAgent);loiCam(x.name==='NotAllowedError'?(z?'Zalo không cho dùng máy ảnh ở đây.':'Máy ảnh đang bị chặn. Bấm biểu tượng cạnh địa chỉ trang, chọn Quyền, cho phép Máy ảnh rồi bấm lại.'):x.name==='NotFoundError'?'Máy này không có máy ảnh.':'Không mở được máy ảnh. Đóng ứng dụng khác đang dùng máy ảnh rồi bấm lại.',z)})}
 $('ma').onclick=function(){if(!S)return moHinh();var v=$('mv'),c=$('mx');if(!v.videoWidth)return;var k=Math.min(1,900/Math.max(v.videoWidth,v.videoHeight)),w=Math.round(v.videoWidth*k),h=Math.round(v.videoHeight*k);c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(v,0,0,w,h);
 var z=Math.max(14,Math.round(w/28));x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,h-z*2,w,z*2);x.fillStyle='#fff';x.font='600 '+z+'px sans-serif';x.textBaseline='middle';x.fillText(T+' - '+CHUP.v+' - '+new Date().toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}),z*.6,h-z,w-z*1.2);
