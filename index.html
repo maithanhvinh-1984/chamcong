@@ -16,14 +16,14 @@ select,input{width:100%;font:inherit;padding:14px;border:1px solid #9aa7a0;borde
 a.nut{display:block;text-align:center;text-decoration:none;color:#fff;border-radius:14px;padding:17px;font-weight:700;font-size:20px}h2{font-size:20px;margin:14px 0 0}.doi2{display:flex;gap:10px}.doi2>*{flex:1;min-width:0}.doi2 button{padding:18px 8px;font-size:19px}.the .tt{background:#eef3f9;margin:14px 0 0}
 .cd{color:#7a5200}.dy{color:#0b5a2b}.tc{color:#8c220b}li span{flex:1}li b.st{min-width:0;text-align:right}
 #bao{padding:12px 14px;border-radius:10px;margin:12px 0;font-weight:600}.ok{background:#dcf3e4;color:#0b5a2b}.loi{background:#fde4de;color:#8c220b}
-#mc{position:fixed;inset:0;z-index:9;background:#101512;color:#fff;display:flex;flex-direction:column}#mc p{padding:14px 16px 0;font-weight:600;margin:0}#mk{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:12px}#mc video,#mc canvas{max-width:100%;max-height:100%;border-radius:12px}#mc video{transform:scaleX(-1)}#mn{padding:12px 16px 28px;display:flex;gap:10px}#mn button{flex:1;margin:0;padding:20px 8px;font-size:20px}#mh{background:#3a4640}
+#mc{position:fixed;inset:0;z-index:9;background:#101512;color:#fff;display:flex;flex-direction:column}#mc p{padding:14px 16px 0;font-weight:600;margin:0}#mk{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:12px}#mc video,#mc canvas{max-width:100%;max-height:100%;border-radius:12px}#mc video{transform:scaleX(-1)}#mn{padding:12px 16px 28px;display:flex;gap:10px}#mn button{flex:1;margin:0;padding:20px 8px;font-size:20px}#mh,#md2{background:#3a4640}#mn button{padding:18px 4px;font-size:18px}#mc video.sau{transform:none}
 ul{list-style:none;padding:0;margin:8px 0}li{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid #dde3e0}li b{min-width:56px}
 </style></head><body><main>
 <div id="bao" role="status" aria-live="polite" hidden></div>
 <div class="the" id="zalo" hidden><h2>Mở bằng trình duyệt để chụp ảnh</h2>
 <p>Máy ảnh không chạy được ở đây. Bấm nút dưới, hoặc bấm dấu ba chấm góc trên rồi chọn mở bằng trình duyệt.</p>
 <a class="nut v" id="chrome" hidden>Mở bằng Chrome</a><button class="n" id="chep">Chép link</button></div>
-<div id="mc" hidden role="dialog" aria-label="Chụp ảnh chấm công"><p id="mt0" aria-live="polite"></p><div id="mk"><video id="mv" autoplay playsinline muted></video><canvas id="mx" hidden></canvas></div><div id="mn"><button id="mh">Hủy</button><button class="v" id="ma" disabled>Chụp</button><button class="v" id="mu" hidden>Dùng ảnh này</button></div></div>
+<div id="mc" hidden role="dialog" aria-label="Chụp ảnh chấm công"><p id="mt0" aria-live="polite"></p><div id="mk"><video id="mv" autoplay playsinline muted></video><canvas id="mx" hidden></canvas></div><div id="mn"><button id="mh">Hủy</button><button id="md2">Đổi camera</button><button class="v" id="ma" disabled>Chụp</button><button class="v" id="mu" hidden>Dùng ảnh này</button></div></div>
 <section id="vao"><h1>Chấm công</h1><p class="phu" id="cho">Đang tải danh sách…</p>
 <div id="fm" hidden><label for="ten">Họ tên</label><select id="ten"></select>
 <label for="pin">Mã PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
@@ -57,7 +57,7 @@ function ve(s){DL=s.dangLam;NG=s.ngay;AL=s.anhLam;AN=s.anhNghi;CA=s.ca;HA=s.hoiA
 $('tt').className='tt'+(DL?' lam':'');$('tt').textContent=DL?'Đang làm từ '+s.tuGio:(s.nghi?'Hôm nay nghỉ: '+s.nghi:s.nhatKy.length?'Đã hết giờ. Hôm nay làm '+s.tong:'Chưa bắt đầu làm');
 if(s.an)$('tt').textContent+='. Ăn trưa: '+s.an.toLowerCase();
 if(s.quen)$('tt').textContent+='. Hôm qua quên bấm Hết giờ, báo quản lý sửa giúp.';
-$('ghi').textContent=AL?'Bấm nút sẽ mở máy ảnh. Chụp rõ mặt, tại xưởng.':'';
+$('ghi').textContent=AL?'Bấm nút sẽ mở máy ảnh. Chụp tại xưởng, hoặc chụp sản phẩm tại nhà khách.':'';
 var k=$('nk0');k.textContent='';function ds(t,a){if(!a.length)return;var h=document.createElement('div');h.className='phu';h.textContent=t;k.appendChild(h);var u=document.createElement('ul');a.forEach(function(x){var l=document.createElement('li');x.forEach(function(y,i){var e=document.createElement(i?'span':'b');e.textContent=y;l.appendChild(e)});u.appendChild(l)});k.appendChild(u)}
 ds('Hôm nay đã bấm',s.nhatKy);if(s.don.length){var h=document.createElement('div');h.className='phu';h.textContent='Đơn của tôi'+(s.tongNghi?'. '+s.tongNghi:'');k.appendChild(h);var u=document.createElement('ul');s.don.forEach(function(x){var l=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');a.textContent=x[0];b.textContent=x[1];b.className='st '+(x[1]==='Đồng ý'?'dy':x[1]==='Không đồng ý'?'tc':'cd');l.appendChild(a);l.appendChild(b);u.appendChild(l)});k.appendChild(u)}}
 function dong2(){$('fn').hidden=$('fm2').hidden=$('com').hidden=true}
@@ -70,20 +70,21 @@ var p=function(x){return +x.slice(0,2)*60+ +x.slice(3,5)},m=p(g)-p(c);if(m<=0){t
 function gui(c,anh){bao(anh?'Đang gửi ảnh, đợi chút…':'Đang ghi…',true);goi(c.don?'guiDon':'chamCong',c.don?[T,P,c.o,anh||'']:[T,P,c.v,{roGio:c.roGio,an:c.an},anh||''],function(s){ve(s);dong2();$('nl').value=$('ml').value='';bao(c.m+(c.v==='Bắt đầu làm'&&s.muon?' Hôm nay đi muộn '+s.muon+' phút'+(s.xinMuon?' (đã xin phép).':'.'):'')+(c.v==='Hết giờ'&&s.them?' Làm thêm '+s.them+' phút.':''),true)})}
 function cham(v,o,m,an){if(BAN)return;var c={v:v,o:o,m:m,don:!!o,an:an};if(v==='Xin nghỉ'?AN:v==='Xin đi muộn'?false:AL){moCam(c)}else gui(c)}
 /* Máy ảnh chạy ngay trong trang: chỉ có hình trực tiếp, không có chỗ chọn ảnh */
-var S=null;
+var S=null,MAT='user';
 function tat(){if(S)S.getTracks().forEach(function(x){x.stop()});S=null;$('mv').onplaying=null;$('mv').srcObject=null}
 function dongCam(){tat();CHUP=null;$('mc').hidden=true}
-function moCam(c){bao('');$('zalo').hidden=true;CHUP=c;$('mc').hidden=false;moHinh()}
+function moCam(c){bao('');$('zalo').hidden=true;CHUP=c;MAT='user';$('mc').hidden=false;moHinh()}
 function loiCam(chu,moNgoai){dongCam();bao(chu);if(moNgoai)$('zalo').hidden=false}
-function moHinh(){$('mt0').textContent='Đang mở máy ảnh…';$('mv').hidden=false;$('mx').hidden=$('mu').hidden=true;$('ma').textContent='Chụp';$('ma').disabled=true;
+function moHinh(){$('mt0').textContent='Đang mở máy ảnh…';$('mv').hidden=$('md2').hidden=false;$('mv').className=MAT==='user'?'':'sau';$('mx').hidden=$('mu').hidden=true;$('ma').textContent='Chụp';$('ma').disabled=true;
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return loiCam('Trình duyệt này không dùng được máy ảnh.',true);
-var c=CHUP;navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}}}).then(function(s){if(CHUP!==c){s.getTracks().forEach(function(x){x.stop()});return}S=s;$('mv').onplaying=function(){$('mt0').textContent=T+' - '+c.v+'. Nhìn vào máy ảnh rồi bấm Chụp.';$('ma').disabled=false};$('mv').srcObject=s}).catch(function(x){
+var c=CHUP;navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:MAT,width:{ideal:1280},height:{ideal:960}}}).then(function(s){if(CHUP!==c){s.getTracks().forEach(function(x){x.stop()});return}S=s;$('mv').onplaying=function(){$('mt0').textContent=T+' - '+c.v+(MAT==='user'?'. Nhìn vào máy ảnh rồi bấm Chụp. Chụp sản phẩm thì bấm Đổi camera.':'. Đưa sản phẩm vào khung rồi bấm Chụp.');$('ma').disabled=false};$('mv').srcObject=s}).catch(function(x){
 var z=/zalo/i.test(navigator.userAgent);loiCam(x.name==='NotAllowedError'?(z?'Zalo không cho dùng máy ảnh ở đây.':'Máy ảnh đang bị chặn. Bấm biểu tượng cạnh địa chỉ trang, chọn Quyền, cho phép Máy ảnh rồi bấm lại.'):x.name==='NotFoundError'?'Máy này không có máy ảnh.':'Không mở được máy ảnh. Đóng ứng dụng khác đang dùng máy ảnh rồi bấm lại.',z)})}
 $('ma').onclick=function(){if(!S)return moHinh();var v=$('mv'),c=$('mx');if(!v.videoWidth)return;var k=Math.min(1,900/Math.max(v.videoWidth,v.videoHeight)),w=Math.round(v.videoWidth*k),h=Math.round(v.videoHeight*k);c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(v,0,0,w,h);
 var z=Math.max(14,Math.round(w/28));x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,h-z*2,w,z*2);x.fillStyle='#fff';x.font='600 '+z+'px sans-serif';x.textBaseline='middle';x.fillText(T+' - '+CHUP.v+' - '+new Date().toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}),z*.6,h-z,w-z*1.2);
-tat();v.hidden=true;c.hidden=$('mu').hidden=false;$('ma').textContent='Chụp lại';$('mt0').textContent='Rõ mặt chưa? Bấm Dùng ảnh này để gửi.'};
+tat();v.hidden=$('md2').hidden=true;c.hidden=$('mu').hidden=false;$('ma').textContent='Chụp lại';$('mt0').textContent='Ảnh rõ chưa? Bấm Dùng ảnh này để gửi.'};
 $('mu').onclick=function(){var c=CHUP,a=$('mx').toDataURL('image/jpeg',.75);dongCam();c.roGio=true;if(c.o)c.o.roGio=true;gui(c,a)};
-$('mh').onclick=dongCam;document.addEventListener('visibilitychange',function(){if(document.hidden&&S)dongCam()});
+$('mh').onclick=dongCam;
+$('md2').onclick=function(){if(!CHUP)return;tat();MAT=MAT==='user'?'environment':'user';moHinh()};document.addEventListener('visibilitychange',function(){if(document.hidden&&S)dongCam()});
 var LK=location.origin+location.pathname;
 if(/android/i.test(navigator.userAgent)){$('chrome').hidden=false;$('chrome').href='intent://'+LK.replace(/^https?:[/][/]/,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(LK)+';end'}
 $('chep').onclick=function(){var x=document.createElement('textarea');x.value=LK;document.body.appendChild(x);x.select();var k=false;try{k=document.execCommand('copy')}catch(e){}x.remove();bao(k?'Đã chép link. Mở Chrome hoặc Safari và dán vào.':'Không chép được. Bấm giữ link trong Zalo để chép.',k)};
