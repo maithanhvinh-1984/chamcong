@@ -18,7 +18,7 @@ a.nut{display:block;text-align:center;text-decoration:none;color:#fff;border-rad
 #bao{padding:12px 14px;border-radius:10px;margin:12px 0;font-weight:600}.ok{background:#dcf3e4;color:#0b5a2b}.loi{background:#fde4de;color:#8c220b}
 #mc{position:fixed;inset:0;z-index:9;background:#101512;color:#fff;display:flex;flex-direction:column}#mc p{padding:14px 16px 0;font-weight:600;margin:0}#mk{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:12px}#mc video,#mc canvas{max-width:100%;max-height:100%;border-radius:12px}#mc video{transform:scaleX(-1)}#mn{padding:12px 16px 28px;display:flex;gap:10px}#mn button{flex:1;margin:0;padding:20px 8px;font-size:20px}#mh,#md2{background:#3a4640}#mn button{padding:18px 4px;font-size:18px}#mc video.sau{transform:none}
 ul{list-style:none;padding:0;margin:8px 0}li{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid #dde3e0}li b{min-width:56px}
-</style><script>(function(){var V='1226101304';try{fetch('phienban.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(x){x=x.trim();if(x&&x!==V&&location.search.indexOf('v='+x)<0)location.replace(location.pathname+'?v='+x)})}catch(e){}})()</script></head><body><main>
+.the p{margin:6px 0}.the .lon{font-size:20px;font-weight:700}h2.muc{margin:22px 0 10px}</style><script>(function(){var V='1226101949';try{fetch('phienban.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(x){x=x.trim();if(x&&x!==V&&location.search.indexOf('v='+x)<0)location.replace(location.pathname+'?v='+x)})}catch(e){}})()</script></head><body><main>
 <div id="bao" role="status" aria-live="polite" hidden></div>
 <div class="the" id="zalo" hidden><h2>Mở bằng trình duyệt để chụp ảnh</h2>
 <p>Máy ảnh không chạy được ở đây. Bấm nút dưới, hoặc bấm dấu ba chấm góc trên rồi chọn mở bằng trình duyệt.</p>
@@ -26,7 +26,7 @@ ul{list-style:none;padding:0;margin:8px 0}li{display:flex;gap:14px;padding:9px 0
 <div id="mc" hidden role="dialog" aria-label="Chụp ảnh chấm công"><p id="mt0" aria-live="polite"></p><div id="mk"><video id="mv" autoplay playsinline muted></video><canvas id="mx" hidden></canvas></div><div id="mn"><button id="mh">Hủy</button><button id="md2">Đổi camera</button><button class="v" id="ma" disabled>Chụp</button><button class="v" id="mu" hidden>Dùng ảnh này</button></div></div>
 <section id="vao"><h1>Chấm công</h1><p class="phu" id="cho">Đang tải danh sách…</p>
 <div id="fm" hidden><label for="ten">Họ tên</label><select id="ten"></select>
-<label for="pin">Mã PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
+<label for="pin">Mã PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="20" autocomplete="off">
 <p></p><button class="v" id="bVao">Vào chấm công</button></div></section>
 <section id="chinh" hidden><h1 id="chao"></h1><div id="dongho"></div><div class="phu" id="ngay"></div>
 <div class="tt" id="tt"></div>
@@ -44,6 +44,8 @@ ul{list-style:none;padding:0;margin:8px 0}li{display:flex;gap:14px;padding:9px 0
 <p class="tt" id="mt" aria-live="polite"></p>
 <label for="ml">Lý do</label><input id="ml" maxlength="200" placeholder="Ví dụ: đưa con đi học"><button class="n" id="b6">Gửi đơn xin đi muộn</button></div>
 <div id="nk0"></div><button class="p" id="doi">Đổi người chấm công</button></section>
+<section id="chu" hidden><h1>Duyệt đơn của thợ</h1><h2 class="muc" id="t1"></h2><div id="dcho"></div>
+<button class="n" id="tai">Tải lại danh sách</button><h2 class="muc" id="t2">Đã duyệt gần đây</h2><div id="dxong"></div><button class="p" id="thoat">Thoát</button></section>
 </main><script>
 var $=function(i){return document.getElementById(i)},T='',P='',DL=false,BAN=false,NG='',AL=true,AN=true,CHUP=null,HA=false,CA=['07:30','13:30'];
 function nho(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return ''}}
@@ -51,7 +53,7 @@ function bao(s,ok){$('bao').hidden=!s;$('bao').textContent=s||'';$('bao').classN
 var API='https://script.google.com/macros/s/AKfycby84T5Zf_OvrxOSgmTYKr9QIDZGsY2Gv8FbZfeNLMISZPigXeXURq_hnxePVL05F_dyiQ/exec';
 function goi(f,a,xong){if(BAN)return;BAN=true;nut();
 fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({ham:f,doi:a})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(x){BAN=false;if(x.ok)xong(x.kq);else bao(x.loi);nut()},function(){BAN=false;nut();bao(navigator.onLine===false?'Điện thoại đang mất mạng. Bật mạng rồi bấm lại.':'Chưa gửi được. Tải lại trang, xem đã ghi giờ chưa rồi hãy bấm lại.');if(f==='layDanhSach')$('cho').textContent='Không tải được danh sách. Tải lại trang.'})}
-function nut(){$('b1').disabled=BAN||DL;$('b2').disabled=BAN||!DL;['b3','b4','b5','b6','bVao','c1','c2'].forEach(function(i){$(i).disabled=BAN})}
+function nut(){$('b1').disabled=BAN||DL;$('b2').disabled=BAN||!DL;['b3','b4','b5','b6','bVao','c1','c2'].forEach(function(i){$(i).disabled=BAN});document.querySelectorAll('#chu button').forEach(function(b){b.disabled=BAN})}
 function gio(){var d=new Date();$('dongho').textContent=d.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',hour12:false});$('ngay').textContent=d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'long',day:'numeric',month:'numeric',year:'numeric'})}
 function ve(s){DL=s.dangLam;NG=s.ngay;AL=s.anhLam;AN=s.anhNghi;CA=s.ca;HA=s.hoiAn;$('com').hidden=true;$('vao').hidden=true;$('chinh').hidden=false;$('chao').textContent='Chào '+s.ten;
 $('tt').className='tt'+(DL?' lam':'');$('tt').textContent=DL?'Đang làm từ '+s.tuGio:(s.nghi?'Hôm nay nghỉ: '+s.nghi:s.nhatKy.length?'Đã hết giờ. Hôm nay làm '+s.tong:'Chưa bắt đầu làm');
@@ -88,7 +90,7 @@ $('md2').onclick=function(){if(!CHUP)return;tat();MAT=MAT==='user'?'environment'
 var LK=location.origin+location.pathname;
 if(/android/i.test(navigator.userAgent)){$('chrome').hidden=false;$('chrome').href='intent://'+LK.replace(/^https?:[/][/]/,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(LK)+';end'}
 $('chep').onclick=function(){var x=document.createElement('textarea');x.value=LK;document.body.appendChild(x);x.select();var k=false;try{k=document.execCommand('copy')}catch(e){}x.remove();bao(k?'Đã chép link. Mở Chrome hoặc Safari và dán vào.':'Không chép được. Bấm giữ link trong Zalo để chép.',k)};
-$('bVao').onclick=function(){T=$('ten').value;P=$('pin').value;if(!T||!P)return bao('Chọn tên và nhập mã PIN.');goi('dangNhap',[T,P],function(s){nho('cc_t',T);nho('cc_p',P);bao('');ve(s)})};
+$('bVao').onclick=function(){T=$('ten').value;P=$('pin').value;if(!T||!P)return bao('Chọn tên và nhập mã PIN.');if(T===CHU){P=P.trim();goi('donChu',[P],function(s){nho('cc_t',CHU);nho('cc_p','');$('pin').value='';bao('');veDon(s)});return}goi('dangNhap',[T,P],function(s){nho('cc_t',T);nho('cc_p',P);bao('');ve(s)})};
 $('b1').onclick=function(){if(HA){dong2();bao('');$('com').hidden=false;$('com').scrollIntoView({block:'center'});return}cham('Bắt đầu làm',null,'Đã ghi giờ bắt đầu.')};
 $('c1').onclick=function(){cham('Bắt đầu làm',null,'Đã ghi giờ bắt đầu.','Có')};$('c2').onclick=function(){cham('Bắt đầu làm',null,'Đã ghi giờ bắt đầu.','Không')};
 $('b2').onclick=function(){cham('Hết giờ',null,'Đã ghi hết giờ.')};
@@ -99,8 +101,19 @@ $('nb').onchange=$('ne').onchange=$('nf').onchange=tinhNghi;$('md').onchange=$('
 $('b4').onclick=function(){if(!tinhNghi())return bao($('nt').textContent);if(!$('nl').value.trim())return bao('Ghi lý do xin nghỉ giúp.');cham('Xin nghỉ',{loai:'Xin nghỉ',tu:$('nd').value,buoiTu:$('nb').value,den:$('ne').value,buoiDen:$('nf').value,lyDo:$('nl').value},'Đã gửi đơn xin nghỉ, chờ duyệt.')};
 $('b6').onclick=function(){if(!tinhMuon())return bao($('mt').textContent);if(!$('ml').value.trim())return bao('Ghi lý do xin đi muộn giúp.');cham('Xin đi muộn',{loai:'Xin đi muộn',tu:$('md').value,buoiTu:$('mb').value,gio:$('mg').value,lyDo:$('ml').value},'Đã gửi đơn xin đi muộn, chờ duyệt.')};
 $('doi').onclick=function(){nho('cc_t','');nho('cc_p','');$('pin').value='';$('chinh').hidden=true;$('vao').hidden=false;dong2();bao('')};
+var CHU='#chu';
+function the0(the,chu,lop){var e=document.createElement(the);e.textContent=chu;if(lop)e.className=lop;return e}
+function the(d,cho){var t=the0('div','','the');t.appendChild(the0('h2',d.ten));t.appendChild(the0('p',d.chu,'lon'));
+if(d.lyDo)t.appendChild(the0('p','Lý do: '+d.lyDo));t.appendChild(the0('p','Gửi lúc '+d.gui,'phu'));
+if(!cho)t.appendChild(the0('p',d.duyet,d.duyet==='Đồng ý'?'dy':'tc'));
+var h=the0('div','','doi2');[['Đồng ý','v'],['Không đồng ý','r']].forEach(function(n){if(!cho&&n[0]===d.duyet)return;var b=the0('button',cho?n[0]:'Đổi thành '+n[0].toLowerCase(),cho?n[1]:'p');b.type='button';
+b.onclick=function(){goi('duyetDon',[P,d.hang,d.ten,d.guiLuc,n[0]],function(s){veDon(s);bao('Đã ghi: '+n[0]+' cho '+d.ten+'.',true)})};h.appendChild(b)});t.appendChild(h);return t}
+function veDon(s){$('vao').hidden=true;$('chu').hidden=false;$('dcho').textContent=$('dxong').textContent='';
+$('t1').textContent=s.cho.length?'Chờ duyệt: '+s.cho.length+' đơn':'Không có đơn nào chờ duyệt';
+s.cho.forEach(function(d){$('dcho').appendChild(the(d,true))});$('t2').hidden=!s.xong.length;s.xong.forEach(function(d){$('dxong').appendChild(the(d,false))})}
+$('tai').onclick=function(){bao('');goi('donChu',[P],veDon)};$('thoat').onclick=function(){P='';nho('cc_t','');$('chu').hidden=true;$('vao').hidden=false;$('dcho').textContent=$('dxong').textContent='';$('ten').value='';bao('')};
 gio();setInterval(gio,5000);
 goi('layDanhSach',[],function(a){$('cho').textContent=a.length?'Chọn tên và nhập mã PIN của mình.':'Chưa có nhân viên nào trong bảng.';$('fm').hidden=!a.length;
-[''].concat(a).forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t||'Chọn tên';$('ten').appendChild(o)});
-var t=nho('cc_t'),p=nho('cc_p');if(t&&p&&a.indexOf(t)>=0){$('ten').value=t;$('pin').value=p;setTimeout(function(){$('bVao').click()},0)}});
+[''].concat(a,CHU).forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t===CHU?'Chủ xưởng (duyệt đơn)':t||'Chọn tên';$('ten').appendChild(o)});
+var t=nho('cc_t'),p=nho('cc_p');if(t===CHU)$('ten').value=t;else if(t&&p&&a.indexOf(t)>=0){$('ten').value=t;$('pin').value=p;setTimeout(function(){$('bVao').click()},0)}});
 </script></body></html>
