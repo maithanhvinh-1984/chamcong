@@ -18,7 +18,7 @@ a.nut{display:block;text-align:center;text-decoration:none;color:#fff;border-rad
 #bao{padding:12px 14px;border-radius:10px;margin:12px 0;font-weight:600}.ok{background:#dcf3e4;color:#0b5a2b}.loi{background:#fde4de;color:#8c220b}
 #mc{position:fixed;inset:0;z-index:9;background:#101512;color:#fff;display:flex;flex-direction:column}#mc p{padding:14px 16px 0;font-weight:600;margin:0}#mk{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:12px}#mc video,#mc canvas{max-width:100%;max-height:100%;border-radius:12px}#mc video{transform:scaleX(-1)}#mn{padding:12px 16px 28px;display:flex;gap:10px}#mn button{flex:1;margin:0;padding:20px 8px;font-size:20px}#mh,#md2{background:#3a4640}#mn button{padding:18px 4px;font-size:18px}#mc video.sau{transform:none}
 ul{list-style:none;padding:0;margin:8px 0}li{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid #dde3e0}li b{min-width:56px}
-.the p{margin:6px 0}.the .lon{font-size:20px;font-weight:700}h2.muc{margin:22px 0 10px}</style><script>(function(){var V='1226133646';try{fetch('phienban.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(x){x=x.trim();if(x&&x!==V&&location.search.indexOf('v='+x)<0)location.replace(location.pathname+'?v='+x)})}catch(e){}})()</script></head><body><main>
+.the p{margin:6px 0}.the .lon{font-size:20px;font-weight:700}h2.muc{margin:22px 0 10px}</style><script>(function(){var V='1227193000';try{fetch('phienban.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(x){x=x.trim();if(x&&x!==V&&location.search.indexOf('v='+x)<0)location.replace(location.pathname+'?v='+x)})}catch(e){}})()</script></head><body><main>
 <div id="bao" role="status" aria-live="polite" hidden></div>
 <div class="the" id="zalo" hidden><h2>Mở bằng trình duyệt để chụp ảnh</h2>
 <p>Máy ảnh không chạy được ở đây. Bấm nút dưới, hoặc bấm dấu ba chấm góc trên rồi chọn mở bằng trình duyệt.</p>
@@ -31,7 +31,7 @@ ul{list-style:none;padding:0;margin:8px 0}li{display:flex;gap:14px;padding:9px 0
 <section id="chinh" hidden><h1 id="chao"></h1><div id="dongho"></div><div class="phu" id="ngay"></div>
 <div class="tt" id="tt"></div>
 <div class="the" id="com" hidden><h2>Hôm nay có ăn cơm trưa ở xưởng không?</h2><div class="doi2"><button class="v" id="c1">Có ăn</button><button class="r" id="c2">Không ăn</button></div></div>
-<button class="v" id="b1">Bắt đầu làm</button><button class="r" id="b2">Hết giờ</button><div class="doi2"><button class="n" id="b3">Xin nghỉ</button><button class="n" id="b5">Xin đi muộn</button></div>
+<button class="v" id="b1">Bắt đầu làm</button><button class="r" id="b2">Về sớm, làm thêm</button><div class="doi2"><button class="n" id="b3">Xin nghỉ</button><button class="n" id="b5">Xin đi muộn</button></div>
 <p class="phu" id="ghi"></p>
 <div class="the" id="fn" hidden><h2>Đơn xin nghỉ</h2>
 <label for="nd">Nghỉ từ ngày</label><div class="doi2"><input id="nd" type="date"><select id="nb" aria-label="Từ buổi"><option value="Sáng">Từ sáng</option><option value="Chiều">Từ chiều</option></select></div>
@@ -57,10 +57,10 @@ var TT=null;
 /* Nút và dòng trạng thái đổi theo giờ: 12:00 và 18:00 tự hết giờ */
 function trang(){var s=TT;if(!s)return;var g=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'}),b=s.buoi,v=b==null||(b===0&&g>=s.trua),r=b!=null&&!(b===0&&g>=s.ca[1]),lam=b!=null&&!(b===0&&g>=s.trua),c;
 if(b===0)c=g<s.trua?'Đang làm từ '+s.tuGio+'. Tự hết giờ lúc '+s.trua:'Buổi sáng đã tính đến '+s.trua+(g<s.tan?'. Vào làm chiều nhớ bấm Bắt đầu làm':'. Chiều nay chưa bấm Bắt đầu làm');
-else if(b===1)c=g<s.tan?'Đang làm từ '+s.tuGio+'. Tự hết giờ lúc '+s.tan:'Đã tính đến '+s.tan+'. Có làm thêm thì làm xong bấm Hết giờ';
-else if(b===2)c='Đang làm từ '+s.tuGio+'. Làm xong bấm Hết giờ';
+else if(b===1)c=g<s.tan?'Đang làm từ '+s.tuGio+'. Tự hết giờ lúc '+s.tan:'Đã tính đến '+s.tan+'. Ở lại làm thêm thì làm xong bấm nút Về sớm, làm thêm';
+else if(b===2)c='Đang làm từ '+s.tuGio+'. Làm xong bấm nút Về sớm, làm thêm';
 else c=s.nghi?'Hôm nay nghỉ: '+s.nghi:s.nhatKy.length?'Đã hết giờ. Hôm nay làm '+s.tong:'Chưa bắt đầu làm';
-if(s.an)c+='. Ăn trưa: '+s.an.toLowerCase();if(s.quen)c+='. Hôm qua quên bấm Hết giờ, báo quản lý sửa giúp.';
+if(s.an)c+='. Ăn trưa: '+s.an.toLowerCase();if(s.quen)c+='. Hôm qua quên bấm nút Về sớm, làm thêm. Hãy báo quản lý sửa giúp.';
 $('tt').className='tt'+(lam?' lam':'');if($('tt').textContent!==c)$('tt').textContent=c;$('b1').disabled=BAN||!v;$('b2').disabled=BAN||!r;$('b1').textContent=g>=s.trua&&g<s.tan?'Bắt đầu làm chiều':'Bắt đầu làm'}
 function nut(){if(TT)trang();else $('b1').disabled=$('b2').disabled=true;['b3','b4','b5','b6','bVao','c1','c2'].forEach(function(i){$(i).disabled=BAN});document.querySelectorAll('#chu button').forEach(function(b){b.disabled=BAN})}
 function gio(){if(TT)trang();var d=new Date();$('dongho').textContent=d.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',hour12:false});$('ngay').textContent=d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'long',day:'numeric',month:'numeric',year:'numeric'})}
