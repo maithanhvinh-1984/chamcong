@@ -18,7 +18,7 @@ a.nut{display:block;text-align:center;text-decoration:none;color:#fff;border-rad
 #bao{padding:12px 14px;border-radius:10px;margin:12px 0;font-weight:600}.ok{background:#dcf3e4;color:#0b5a2b}.loi{background:#fde4de;color:#8c220b}
 #mc{position:fixed;inset:0;z-index:9;background:#101512;color:#fff;display:flex;flex-direction:column}#mc p{padding:14px 16px 0;font-weight:600;margin:0}#mk{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:12px}#mc video,#mc canvas{max-width:100%;max-height:100%;border-radius:12px}#mc video{transform:scaleX(-1)}#mn{padding:12px 16px 28px;display:flex;gap:10px}#mn button{flex:1;margin:0;padding:20px 8px;font-size:20px}#mh,#md2{background:#3a4640}#mn button{padding:18px 4px;font-size:18px}#mc video.sau{transform:none}
 ul{list-style:none;padding:0;margin:8px 0}li{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid #dde3e0}li b{min-width:56px}
-.the p{margin:6px 0}.the .lon{font-size:20px;font-weight:700}h2.muc{margin:22px 0 10px}</style><script>(function(){var V='1227193000';try{fetch('phienban.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(x){x=x.trim();if(x&&x!==V&&location.search.indexOf('v='+x)<0)location.replace(location.pathname+'?v='+x)})}catch(e){}})()</script></head><body><main>
+.the p{margin:6px 0}.the .lon{font-size:20px;font-weight:700}h2.muc{margin:22px 0 10px}</style><script>(function(){var V='1228080500';try{fetch('phienban.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(x){x=x.trim();if(x&&x!==V&&location.search.indexOf('v='+x)<0)location.replace(location.pathname+'?v='+x)})}catch(e){}})()</script></head><body><main>
 <div id="bao" role="status" aria-live="polite" hidden></div>
 <div class="the" id="zalo" hidden><h2>Mở bằng trình duyệt để chụp ảnh</h2>
 <p>Máy ảnh không chạy được ở đây. Bấm nút dưới, hoặc bấm dấu ba chấm góc trên rồi chọn mở bằng trình duyệt.</p>
@@ -31,7 +31,7 @@ ul{list-style:none;padding:0;margin:8px 0}li{display:flex;gap:14px;padding:9px 0
 <section id="chinh" hidden><h1 id="chao"></h1><div id="dongho"></div><div class="phu" id="ngay"></div>
 <div class="tt" id="tt"></div>
 <div class="the" id="com" hidden><h2>Hôm nay có ăn cơm trưa ở xưởng không?</h2><div class="doi2"><button class="v" id="c1">Có ăn</button><button class="r" id="c2">Không ăn</button></div></div>
-<button class="v" id="b1">Bắt đầu làm</button><button class="r" id="b2">Về sớm, làm thêm</button><div class="doi2"><button class="n" id="b3">Xin nghỉ</button><button class="n" id="b5">Xin đi muộn</button></div>
+<button class="v" id="b1">Bắt đầu làm</button><button class="r" id="b2">Về sớm, làm thêm</button><div class="doi2"><button class="n" id="b3">Xin nghỉ</button></div><div class="doi2"><button class="n" id="b5">Xin đi muộn</button><button class="n" id="b7">Xin về sớm</button></div>
 <p class="phu" id="ghi"></p>
 <div class="the" id="fn" hidden><h2>Đơn xin nghỉ</h2>
 <label for="nd">Nghỉ từ ngày</label><div class="doi2"><input id="nd" type="date"><select id="nb" aria-label="Từ buổi"><option value="Sáng">Từ sáng</option><option value="Chiều">Từ chiều</option></select></div>
@@ -43,6 +43,12 @@ ul{list-style:none;padding:0;margin:8px 0}li{display:flex;gap:14px;padding:9px 0
 <label for="mg">Giờ sẽ đến</label><input id="mg" type="time">
 <p class="tt" id="mt" aria-live="polite"></p>
 <label for="ml">Lý do</label><input id="ml" maxlength="200" placeholder="Ví dụ: đưa con đi học"><button class="n" id="b6">Gửi đơn xin đi muộn</button></div>
+<div class="the" id="fm3" hidden><h2>Đơn xin về sớm</h2>
+<label for="sd">Ngày</label><div class="doi2"><input id="sd" type="date"><select id="sb" aria-label="Buổi"><option value="Sáng">Buổi sáng</option><option value="Chiều">Buổi chiều</option></select></div>
+<label for="sg">Giờ sẽ về</label><input id="sg" type="time">
+<p class="tt" id="st" aria-live="polite"></p>
+<label for="sl">Lý do</label><input id="sl" maxlength="200" placeholder="Ví dụ: đón con"><button class="n" id="b8">Gửi đơn xin về sớm</button>
+<p class="phu">Lúc về vẫn phải bấm nút Về sớm, làm thêm.</p></div>
 <div id="nk0"></div><button class="p" id="doi">Đổi người chấm công</button></section>
 <section id="chu" hidden><h1>Duyệt đơn của thợ</h1><h2 class="muc" id="t1"></h2><div id="dcho"></div>
 <button class="n" id="tai">Tải lại danh sách</button><h2 class="muc" id="t2">Đã duyệt gần đây</h2><div id="dxong"></div><button class="p" id="thoat">Thoát</button></section>
@@ -62,22 +68,24 @@ else if(b===2)c='Đang làm từ '+s.tuGio+'. Làm xong bấm nút Về sớm, l
 else c=s.nghi?'Hôm nay nghỉ: '+s.nghi:s.nhatKy.length?'Đã hết giờ. Hôm nay làm '+s.tong:'Chưa bắt đầu làm';
 if(s.an)c+='. Ăn trưa: '+s.an.toLowerCase();if(s.quen)c+='. Hôm qua quên bấm nút Về sớm, làm thêm. Hãy báo quản lý sửa giúp.';
 $('tt').className='tt'+(lam?' lam':'');if($('tt').textContent!==c)$('tt').textContent=c;$('b1').disabled=BAN||!v;$('b2').disabled=BAN||!r;$('b1').textContent=g>=s.trua&&g<s.tan?'Bắt đầu làm chiều':'Bắt đầu làm'}
-function nut(){if(TT)trang();else $('b1').disabled=$('b2').disabled=true;['b3','b4','b5','b6','bVao','c1','c2'].forEach(function(i){$(i).disabled=BAN});document.querySelectorAll('#chu button').forEach(function(b){b.disabled=BAN})}
+function nut(){if(TT)trang();else $('b1').disabled=$('b2').disabled=true;['b3','b4','b5','b6','b7','b8','bVao','c1','c2'].forEach(function(i){$(i).disabled=BAN});document.querySelectorAll('#chu button').forEach(function(b){b.disabled=BAN})}
 function gio(){if(TT)trang();var d=new Date();$('dongho').textContent=d.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',hour12:false});$('ngay').textContent=d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'long',day:'numeric',month:'numeric',year:'numeric'})}
 function ve(s){DL=s.dangLam;NG=s.ngay;AL=s.anhLam;AN=s.anhNghi;CA=s.ca;HA=s.hoiAn;$('com').hidden=true;$('vao').hidden=true;$('chinh').hidden=false;$('chao').textContent='Chào '+s.ten;
 TT=s;trang();
 $('ghi').textContent=AL?'Bấm nút sẽ mở máy ảnh. Chụp tại xưởng, hoặc chụp sản phẩm tại nhà khách.':'';
 var k=$('nk0');k.textContent='';function ds(t,a){if(!a.length)return;var h=document.createElement('div');h.className='phu';h.textContent=t;k.appendChild(h);var u=document.createElement('ul');a.forEach(function(x){var l=document.createElement('li');x.forEach(function(y,i){var e=document.createElement(i?'span':'b');e.textContent=y;l.appendChild(e)});u.appendChild(l)});k.appendChild(u)}
 ds('Hôm nay đã bấm',s.nhatKy);if(s.don.length){var h=document.createElement('div');h.className='phu';h.textContent='Đơn của tôi'+(s.tongNghi?'. '+s.tongNghi:'');k.appendChild(h);var u=document.createElement('ul');s.don.forEach(function(x){var l=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');a.textContent=x[0];b.textContent=x[1];b.className='st '+(x[1]==='Đồng ý'?'dy':x[1]==='Không đồng ý'?'tc':'cd');l.appendChild(a);l.appendChild(b);u.appendChild(l)});k.appendChild(u)}}
-function dong2(){$('fn').hidden=$('fm2').hidden=$('com').hidden=true}
+function dong2(){$('fn').hidden=$('fm2').hidden=$('fm3').hidden=$('com').hidden=true}
 function dm(n){return n.slice(8)+'/'+n.slice(5,7)}
 function tinhNghi(){var a=$('nd').value,b=$('ne').value,p=$('nb').value,q=$('nf').value,t=$('nt');if(!a||!b){t.textContent='Chọn ngày nghỉ.';return false}
 var n=Math.round((Date.parse(b)-Date.parse(a))/864e5)+1,s=n-(p==='Chiều'?1:0),c=n-(q==='Sáng'?1:0);if(n<1||s+c<1){t.textContent='Ngày kết thúc phải sau ngày bắt đầu.';return false}
 t.textContent='Nghỉ '+s+' buổi sáng, '+c+' buổi chiều = '+String((s+c)/2).replace('.',',')+' ngày ('+(a===b?dm(a):dm(a)+' đến '+dm(b))+')';return true}
 function tinhMuon(){var g=$('mg').value,c=CA[$('mb').value==='Sáng'?0:1],t=$('mt');if(!g){t.textContent='Giờ làm bắt đầu lúc '+c+'.';return false}
 var p=function(x){return +x.slice(0,2)*60+ +x.slice(3,5)},m=p(g)-p(c);if(m<=0){t.textContent='Giờ sẽ đến phải sau '+c+'.';return false}t.textContent='Đi muộn '+m+' phút so với '+c+'.';return true}
-function gui(c,anh){bao(anh?'Đang gửi ảnh, đợi chút…':'Đang ghi…',true);goi(c.don?'guiDon':'chamCong',c.don?[T,P,c.o,anh||'']:[T,P,c.v,{roGio:c.roGio,an:c.an},anh||''],function(s){var MT=TT?TT.muon:0;ve(s);dong2();$('nl').value=$('ml').value='';bao(c.m+(c.v==='Bắt đầu làm'&&s.muon>MT?' Đi muộn '+(s.muon-MT)+' phút'+(s.xinMuon?' (đã xin phép).':'.'):'')+(c.v==='Hết giờ'&&s.them?' Làm thêm '+s.them+' phút.':''),true)})}
-function cham(v,o,m,an){if(BAN)return;var c={v:v,o:o,m:m,don:!!o,an:an};if(v==='Xin nghỉ'?AN:v==='Xin đi muộn'?false:AL){moCam(c)}else gui(c)}
+function tinhSom(){var g=$('sg').value,n=$('sb').value==='Sáng'?0:1,h=n?TT.tan:TT.trua,t=$('st');if(!g){t.textContent='Giờ tan làm lúc '+h+'.';return false}
+var p=function(x){return +x.slice(0,2)*60+ +x.slice(3,5)},m=p(h)-p(g);if(m<=0||p(g)<=p(CA[n])){t.textContent='Giờ sẽ về phải sau '+CA[n]+' và trước '+h+'.';return false}t.textContent='Về sớm '+m+' phút so với '+h+'.';return true}
+function gui(c,anh){bao(anh?'Đang gửi ảnh, đợi chút…':'Đang ghi…',true);goi(c.don?'guiDon':'chamCong',c.don?[T,P,c.o,anh||'']:[T,P,c.v,{roGio:c.roGio,an:c.an},anh||''],function(s){var MT=TT?TT.muon:0;ve(s);dong2();$('nl').value=$('ml').value=$('sl').value='';bao(c.m+(c.v==='Bắt đầu làm'&&s.muon>MT?' Đi muộn '+(s.muon-MT)+' phút'+(s.xinMuon?' (đã xin phép).':'.'):'')+(c.v==='Hết giờ'&&s.them?' Làm thêm '+s.them+' phút.':''),true)})}
+function cham(v,o,m,an){if(BAN)return;var c={v:v,o:o,m:m,don:!!o,an:an};if(v==='Xin nghỉ'?AN:v==='Xin đi muộn'||v==='Xin về sớm'?false:AL){moCam(c)}else gui(c)}
 /* Máy ảnh chạy ngay trong trang: chỉ có hình trực tiếp, không có chỗ chọn ảnh */
 var S=null,MAT='environment';
 function tat(){if(S)S.getTracks().forEach(function(x){x.stop()});S=null;$('mv').onplaying=null;$('mv').srcObject=null}
@@ -103,10 +111,13 @@ $('c1').onclick=function(){cham('Bắt đầu làm',null,'Đã ghi giờ bắt �
 $('b2').onclick=function(){cham('Hết giờ',null,'Đã ghi hết giờ.')};
 $('b3').onclick=function(){var m=$('fn').hidden;dong2();if(!m)return;bao('');$('fn').hidden=false;$('nd').min=$('ne').min=NG;$('nd').value=$('ne').value=NG;$('nb').value='Sáng';$('nf').value='Chiều';tinhNghi();$('fn').scrollIntoView({block:'start'})};
 $('b5').onclick=function(){var m=$('fm2').hidden;dong2();if(!m)return;bao('');$('fm2').hidden=false;$('md').min=NG;$('md').value=NG;$('mg').value='';tinhMuon();$('fm2').scrollIntoView({block:'start'})};
+$('b7').onclick=function(){var m=$('fm3').hidden;dong2();if(!m)return;bao('');$('fm3').hidden=false;$('sd').min=NG;$('sd').value=NG;$('sb').value=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'})<TT.trua?'Sáng':'Chiều';$('sg').value='';tinhSom();$('fm3').scrollIntoView({block:'start'})};
 $('nd').onchange=function(){$('ne').min=this.value||NG;if($('ne').value<this.value)$('ne').value=this.value;tinhNghi()};
 $('nb').onchange=$('ne').onchange=$('nf').onchange=tinhNghi;$('md').onchange=$('mb').onchange=$('mg').onchange=$('mg').oninput=tinhMuon;
+$('sd').onchange=$('sb').onchange=$('sg').onchange=$('sg').oninput=tinhSom;
 $('b4').onclick=function(){if(!tinhNghi())return bao($('nt').textContent);if(!$('nl').value.trim())return bao('Ghi lý do xin nghỉ giúp.');cham('Xin nghỉ',{loai:'Xin nghỉ',tu:$('nd').value,buoiTu:$('nb').value,den:$('ne').value,buoiDen:$('nf').value,lyDo:$('nl').value},'Đã gửi đơn xin nghỉ, chờ duyệt.')};
 $('b6').onclick=function(){if(!tinhMuon())return bao($('mt').textContent);if(!$('ml').value.trim())return bao('Ghi lý do xin đi muộn giúp.');cham('Xin đi muộn',{loai:'Xin đi muộn',tu:$('md').value,buoiTu:$('mb').value,gio:$('mg').value,lyDo:$('ml').value},'Đã gửi đơn xin đi muộn, chờ duyệt.')};
+$('b8').onclick=function(){if(!tinhSom())return bao($('st').textContent);if(!$('sl').value.trim())return bao('Ghi lý do xin về sớm giúp.');cham('Xin về sớm',{loai:'Xin về sớm',tu:$('sd').value,buoiTu:$('sb').value,gio:$('sg').value,lyDo:$('sl').value},'Đã gửi đơn xin về sớm, chờ duyệt.')};
 $('doi').onclick=function(){nho('cc_t','');nho('cc_p','');$('pin').value='';$('chinh').hidden=true;$('vao').hidden=false;dong2();bao('')};
 var CHU='#chu';
 function the0(the,chu,lop){var e=document.createElement(the);e.textContent=chu;if(lop)e.className=lop;return e}
